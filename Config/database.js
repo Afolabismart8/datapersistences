@@ -11,4 +11,3 @@ const connectDB =  async ()=> {
 }
 module.exports = connectDB; 
 
-console.log("ENV CHECK:", process.env.MONGODB_URL);
