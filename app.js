@@ -1,24 +1,37 @@
-require ("dotenv").config(); //config
-const express = require ("express");  //express
+require("dotenv").config();
+
+const express = require("express");
 const app = express();
-const cors = require ("cors");
-const connectDB = require ("./Config/database");
-const profileRoutes = require ("./Routes/profileRoutes");
 
-app.use (express.json()) //middlewaresss
-app.use (cors)  // Cors Access Origin 
-connectDB(); //Connect Database
+const cors = require("cors");
+const connectDB = require("./Config/database");
+const profileRoutes = require("./Routes/profileRoutes");
 
-//API
-app.use ("/api/profiles", profileRoutes);
+// middleware
+app.use(express.json());
+app.use(cors()); // ✅ FIXED
 
-app.get ("/", (req,res) => {
-    return res.status(200).json ({status: "Good", Message: "Api is running Live"})
-})
+// connect DB
+connectDB();
 
+// test routes
+app.get("/ping", (req, res) => {
+  res.status(200).json({ message: "pong" });
+});
 
-const PORT = process.env.PORT || 2000
+app.get("/test", (req, res) => {
+  res.status(200).json({
+    status: "Good",
+    message: "API is running live"
+  });
+});
 
-app.listen (PORT , ()=> {
-    console.log (`Server is running live on ${PORT}`)
+// routes
+app.use("/api/profiles", profileRoutes);
+
+// server
+const PORT = process.env.PORT || 2000;
+
+app.listen(PORT, () => {
+  console.log(`Server is running live on ${PORT}`);
 });

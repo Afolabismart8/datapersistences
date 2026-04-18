@@ -5,7 +5,7 @@ const config = {
   timeout: 3000
 };
 
-// -------------------- GENDERIZE --------------------
+// GENDERIZE 
 exports.getGender = async (name) => {
   try {
     const res = await axios.get(
@@ -18,7 +18,7 @@ exports.getGender = async (name) => {
   }
 };
 
-// -------------------- AGIFY --------------------
+// AGIFY 
 exports.getAge = async (name) => {
   try {
     const res = await axios.get(
@@ -31,7 +31,7 @@ exports.getAge = async (name) => {
   }
 };
 
-// -------------------- NATIONALIZE --------------------
+// NATIONALIZE 
 exports.getCountry = async (name) => {
   try {
     const res = await axios.get(

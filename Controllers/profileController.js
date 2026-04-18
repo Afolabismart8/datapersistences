@@ -168,6 +168,7 @@ exports.getProfiles = async (req, res) => {
   }
 };
 
+
 // DELETE
 exports.deleteProfile = async (req, res) => {
   try {
