@@ -12,7 +12,7 @@ connectDB(); //Connect Database
 //API
 app.use ("/api/profiles", profileRoutes);
 
-app.get ("/test", (req,res) => {
+app.get ("/", (req,res) => {
     return res.status(200).json ({status: "Good", Message: "Api is running Live"})
 })
 
