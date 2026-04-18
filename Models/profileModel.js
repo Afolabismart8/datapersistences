@@ -19,7 +19,7 @@ const profileSchema = new mongoose.Schema ({
 });
 
 //CREATE MODULES
-const profile = mongoose.model ("User", profileSchema )
+const profile = mongoose.model ("Profile", profileSchema )
 
 //Export Modules
 module.exports = profile;

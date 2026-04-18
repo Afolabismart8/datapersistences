@@ -1,5 +1,5 @@
+require ("dotenv").config();
 const mongoose = require("mongoose");
-
 
 const connectDB =  async ()=> {
     try { await mongoose.connect (process.env.MONGODB_URL)
@@ -10,3 +10,5 @@ const connectDB =  async ()=> {
     }
 }
 module.exports = connectDB; 
+
+console.log("ENV CHECK:", process.env.MONGODB_URL);
